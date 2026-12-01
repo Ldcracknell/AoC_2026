@@ -3,7 +3,7 @@ file = open("input.txt", "r")
 ids = []
 
 for line in file:
-    ids.append(line)
+    ids.append(line.strip())
 
 my_dict = {}
 
@@ -11,7 +11,7 @@ for item in ids:
     if item in my_dict:
         my_dict[item]["count"] += 1
     else:
-        my_dict[item] = {"id": id, "count": 0}
+        my_dict[item] = {"id": id, "count": 1}
 
 sorted_dict = dict(sorted(my_dict.items(), key=lambda x: x[1]["count"], reverse=True))
 
